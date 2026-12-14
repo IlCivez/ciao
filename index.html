@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hai posta</title>
+<meta name="claude:search" content="Un biglietto digitale romantico: si tocca una busta chiusa con un sigillo a cuore, si apre una lettera scritta a mano su fondo rosso ciliegia con una domanda sì/no dove il no scappa. Il no scappa due volte e poi si lascia premere; in entrambi i casi alla fine compare un numero di telefono scritto a mano.">
+
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Hai posta ✉️">
+<meta property="og:description" content="Aprila 🙂">
+<meta name="theme-color" content="#8c1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#8c1230;--ink:#fff3f5;--soft:#ffb8c8;--acc:#ffd84d;--paper:#fffaf2;--pink:#d9365e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 50% 30%,#b8253f,var(--bg));color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;-webkit-tap-highlight-color:transparent;user-select:none}
+.scene{position:absolute;inset:0;display:grid;place-items:center;padding:24px 16px;transition:opacity .6s,transform .6s}
+.scene.off{opacity:0;pointer-events:none;transform:scale(.96)}
+.hand{font-family:Caveat,cursive;font-weight:700}
+
+/* busta */
+#env{width:min(80vw,340px);aspect-ratio:3/2;position:relative;cursor:pointer;border:0;background:none;padding:0;animation:bob 2.4s ease-in-out infinite}
+#env:focus-visible{outline:3px solid var(--acc);outline-offset:8px;border-radius:8px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.e-body{position:absolute;inset:0;background:var(--paper);border-radius:8px;box-shadow:0 18px 40px #0005}
+.e-low{position:absolute;inset:0;border-radius:8px;overflow:hidden}
+.e-low::before,.e-low::after{content:"";position:absolute;bottom:0;width:0;height:0;border-bottom:calc(min(80vw,340px)/3) solid #f3e6d6}
+.e-low::before{left:0;border-right:calc(min(80vw,340px)/2) solid transparent}
+.e-low::after{right:0;border-left:calc(min(80vw,340px)/2) solid transparent}
+.e-flap{position:absolute;left:0;right:0;top:0;height:60%;background:#efe0cc;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:2;border-radius:8px 8px 0 0}
+.seal{position:absolute;left:50%;top:52%;translate:-50% -50%;z-index:3;width:46px;height:46px;border-radius:50%;background:var(--pink);display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 3px 8px #0004;transition:opacity .3s}
+.e-to{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#8c1230;font-size:30px;z-index:1}
+#env.open{animation:none}
+#env.open .e-flap{transform:rotateX(180deg)}
+#env.open .seal{opacity:0}
+.hint{color:var(--soft);font-size:15px;margin:22px 0 0;text-align:center;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+
+/* lettera */
+.card{width:min(92vw,440px);background:var(--paper);color:#5a1022;border-radius:14px;padding:30px 26px 26px;box-shadow:0 20px 50px #0006;text-align:center;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 37px,#f0d9cf 37px 38px);background-position:0 18px}
+.card p{margin:0}
+#lines{font-size:clamp(28px,7.4vw,36px);line-height:38px;min-height:calc(38px*4)}
+#lines span{display:block;animation:in .7s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px) rotate(-1deg)}}
+.q{font-size:clamp(30px,8vw,40px);line-height:1.1;margin:18px 0 20px!important;color:var(--pink)}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;min-height:56px;position:relative}
+button.b{font:600 17px "DM Sans",sans-serif;border:0;border-radius:99px;padding:12px 26px;min-height:48px;cursor:pointer;transition:transform .25s}
+button.b:focus-visible{outline:3px solid #5a1022;outline-offset:3px}
+.yes{background:var(--pink);color:#fff}
+.no{background:#f1e1d8;color:#5a1022}
+#no.run{position:fixed;transition:left .25s,top .25s;z-index:5}
+.fade{opacity:0;pointer-events:none}
+.show{animation:in .7s ease both}
+
+/* numero */
+.num{user-select:text;-webkit-user-select:text;font-size:clamp(40px,11vw,56px);line-height:1;margin:8px 0 6px!important;color:#5a1022;letter-spacing:.02em}
+.sub{font-size:15px;color:#a0566a;margin-bottom:20px!important}
+.acts{display:grid;gap:10px}
+.acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:8px;font:600 16px "DM Sans",sans-serif;text-decoration:none;border:0;border-radius:12px;min-height:50px;cursor:pointer}
+.acts a:focus-visible,.acts button:focus-visible{outline:3px solid #5a1022;outline-offset:3px}
+.ps{font-size:24px;margin-top:18px!important;color:#8c1230}
+
+.fly{position:fixed;pointer-events:none;font-size:22px;color:var(--soft);animation:fly 1.8s ease-out forwards;z-index:9}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="scene" id="s1">
+  <div>
+    <button id="env" aria-label="Apri la busta">
+      <div class="e-body"></div>
+      <div class="e-low"></div>
+      <div class="e-flap"></div>
+      <div class="seal" aria-hidden="true">♥</div>
+      <div class="e-to hand">per te</div>
+    </button>
+    <p class="hint">tocca per aprire</p>
+  </div>
+</section>
+
+<section class="scene off" id="s2" aria-live="polite">
+  <div class="card">
+    <p id="lines" class="hand"></p>
+    <div id="ask" class="fade">
+      <p class="q hand">Ti va di scrivermi?</p>
+      <div class="row">
+        <button class="b yes" id="yes">Sì 🙂</button>
+        <button class="b no" id="no">No</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene off" id="s3" aria-live="polite">
+  <div class="card">
+    <p class="hand" style="font-size:30px" id="head">Lo sapevo 😌</p>
+    <p class="num hand" id="num"></p>
+    <p class="sub" id="sub">questo è il mio numero, adesso è anche tuo</p>
+    <p class="ps hand" id="ps">ps: rispondo in fretta</p>
+  </div>
+</section>
+
+<script>
+// numero tenuto fuori dal testo della pagina, così i bot non lo leggono
+const K=[56,52,57,51,57,50,52,51,53,51];
+const raw=K.map(c=>String.fromCharCode(c)).reverse().join('');
+const pretty=raw.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+
+const $=id=>document.getElementById(id);
+const go=(a,b)=>{$(a).classList.add('off');$(b).classList.remove('off')};
+const hearts=(n,x,y)=>{for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fly';h.textContent=['♥','♡','❤'][i%3];
+  h.style.left=(x??innerWidth/2)+'px';h.style.top=(y??innerHeight/2)+'px';
+  h.style.setProperty('--x',(Math.random()*240-120)+'px');h.style.setProperty('--y',(-120-Math.random()*200)+'px');h.style.setProperty('--r',(Math.random()*90-45)+'deg');
+  document.body.append(h);setTimeout(()=>h.remove(),1900)}};
+
+const L=["Ciao Agnese,","ti ho scritto una lettera,","ma è cortissima:","c'è solo una domanda."];
+$('env').addEventListener('click',e=>{
+  const env=$('env');if(env.classList.contains('open'))return;
+  env.classList.add('open');hearts(10,e.clientX,e.clientY);
+  setTimeout(()=>{go('s1','s2');let i=0;const t=setInterval(()=>{
+    const s=document.createElement('span');s.textContent=L[i];$('lines').append(s);
+    if(++i>=L.length){clearInterval(t);setTimeout(()=>{$('ask').classList.remove('fade');$('ask').classList.add('show')},700)}
+  },900)},800);
+});
+
+// il "no" scappa due volte, poi si lascia premere
+const noTxt=["No","Sicura?","Ok, se vuoi premi"];let n=0;
+function flee(e){
+  if(n>=2)return;
+  e.preventDefault();const b=$('no');n++;
+  b.textContent=noTxt[n];
+  b.classList.add('run');
+  const w=b.offsetWidth,h=b.offsetHeight;
+  b.style.left=Math.max(12,Math.random()*(innerWidth-w-24))+'px';
+  b.style.top=Math.max(12,Math.random()*(innerHeight-h-24))+'px';
+  $('yes').style.transform=`scale(${1+n*.1})`;
+}
+$('no').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee(e)});
+$('no').addEventListener('click',e=>{
+  if(n<2)return flee(e);
+  $('no').style.display='none';
+  $('head').textContent='Va bene, nessun problema 🙂';
+  $('num').textContent=pretty;
+  $('sub').textContent='te lo lascio qui lo stesso, nel caso cambi idea';
+  $('ps').textContent='';
+  setTimeout(()=>go('s2','s3'),400);
+});
+
+$('yes').addEventListener('click',e=>{
+  $('no').style.display='none';hearts(26,e.clientX,e.clientY);
+  $('num').textContent=pretty;
+  setTimeout(()=>go('s2','s3'),500);
+});
+
+</script>
+</body>
+</html>
